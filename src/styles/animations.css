@@ -1,0 +1,327 @@
+.dancing-cat-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.dancing-cat {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.cat-image {
+  width: 200px;
+  height: 200px;
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+  transition: all 0.3s ease;
+}
+
+.dancing-cat.animate .cat-image {
+  animation:
+    dance 2s infinite ease-in-out,
+    wiggle 1.5s infinite ease-in-out 0.5s,
+    bounce 1s infinite ease-in-out 1s,
+    rotate 3s infinite linear;
+}
+
+.dancing-cat.animate.speed-slow .cat-image {
+  animation:
+    dance 3s infinite ease-in-out,
+    wiggle 2.5s infinite ease-in-out 0.5s,
+    bounce 1.8s infinite ease-in-out 1s,
+    rotate 5s infinite linear;
+}
+
+.dancing-cat.animate.speed-fast .cat-image {
+  animation:
+    dance 1s infinite ease-in-out,
+    wiggle 0.8s infinite ease-in-out 0.3s,
+    bounce 0.6s infinite ease-in-out 0.6s,
+    rotate 1.5s infinite linear;
+}
+
+@keyframes dance {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  25% {
+    transform: translateY(-20px) scale(1.1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.05);
+  }
+  75% {
+    transform: translateY(-30px) scale(1.15);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: translateX(0px) rotateZ(0deg);
+  }
+  25% {
+    transform: translateX(-10px) rotateZ(-5deg);
+  }
+  75% {
+    transform: translateX(10px) rotateZ(5deg);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotateY(0deg);
+  }
+  25% {
+    transform: rotateY(90deg);
+  }
+  50% {
+    transform: rotateY(180deg);
+  }
+  75% {
+    transform: rotateY(270deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+.animation-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.dance-button {
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.dance-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(45deg, #ff5252, #26a69a);
+}
+
+.dance-button:active {
+  transform: translateY(0px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.speed-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.speed-label {
+  color: white;
+  font-weight: bold;
+  margin-right: 0.5rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.speed-button {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+}
+
+.speed-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.speed-button.active {
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  border-color: transparent;
+  transform: scale(1.05);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.keyboard-hint {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.keyboard-hint p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  font-style: italic;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.fun-text {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.fun-text p {
+  font-size: 1.2rem;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dancing-cat:hover .cat-image {
+  transform: scale(1.1);
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.4));
+}
+
+/* 반응형 디자인 - 태블릿 */
+@media (max-width: 768px) {
+  .dancing-cat-container {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .cat-image {
+    width: 150px;
+    height: 150px;
+  }
+
+  .dance-button {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+
+  .fun-text p {
+    font-size: 1rem;
+    padding: 8px 16px;
+  }
+}
+
+/* 반응형 디자인 - 모바일 */
+@media (max-width: 480px) {
+  .dancing-cat-container {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .cat-image {
+    width: 120px;
+    height: 120px;
+  }
+
+  .dance-button {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+  }
+
+  .fun-text p {
+    font-size: 0.9rem;
+    padding: 6px 12px;
+  }
+
+  @keyframes dance {
+    0%, 100% {
+      transform: translateY(0px) scale(1);
+    }
+    25% {
+      transform: translateY(-15px) scale(1.08);
+    }
+    50% {
+      transform: translateY(-8px) scale(1.04);
+    }
+    75% {
+      transform: translateY(-20px) scale(1.1);
+    }
+  }
+
+  @keyframes wiggle {
+    0%, 100% {
+      transform: translateX(0px) rotateZ(0deg);
+    }
+    25% {
+      transform: translateX(-8px) rotateZ(-3deg);
+    }
+    75% {
+      transform: translateX(8px) rotateZ(3deg);
+    }
+  }
+
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+/* 접근성 고려 - 애니메이션 줄이기 */
+@media (prefers-reduced-motion: reduce) {
+  .dancing-cat.animate .cat-image {
+    animation: none;
+  }
+
+  .dance-button:hover {
+    transform: none;
+  }
+
+  .cat-image {
+    transition: none;
+  }
+}
+
+/* 터치 디바이스를 위한 개선 */
+@media (hover: none) and (pointer: coarse) {
+  .dance-button {
+    padding: 12px 24px;
+    font-size: 1.1rem;
+  }
+
+  .dancing-cat:hover .cat-image {
+    transform: none;
+  }
+
+  .dance-button:hover {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    transform: none;
+  }
+
+  .dance-button:active {
+    background: linear-gradient(45deg, #ff5252, #26a69a);
+    transform: scale(0.95);
+  }
+}
